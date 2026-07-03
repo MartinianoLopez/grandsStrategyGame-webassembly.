@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <title>GrandStrategyGame</title>
+    <link rel="icon" type="image/png" href="terrainButton.png">
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        overflow: hidden;
+      }
+      #container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      canvas.emscripten {
+        border: 0px none;
+        background-color: black;
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+      }
+      #loading-overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        z-index: 10;
+        transition: opacity 0.4s ease;
+      }
+      #loading-bar-wrap {
+        width: 400px;
+        height: 16px;
+        border: 2px solid #e8dcc0;
+        border-radius: 0;
+        padding: 3px;
+        box-sizing: border-box;
+      }
+      #loading-bar {
+        height: 100%;
+        width: 100%;
+        background: #e8dcc0;
+        border-radius: 0;
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+      #loading-text {
+        color: #e8dcc0;
+        font-family: monospace;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <canvas class="emscripten" id="canvas" oncontextmenu="event.preventDefault()" tabindex=-1></canvas>
+      <div id="loading-overlay">
+        <div id="loading-text">LOADING...</div>
+        <div id="loading-bar-wrap">
+          <div id="loading-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type='text/javascript'>
+      var canvasElement = document.getElementById('canvas');
+      var loadingOverlay = document.getElementById('loading-overlay');
+      var loadingBar = document.getElementById('loading-bar');
+
+      canvasElement.addEventListener('webglcontextlost', (e) => {
+        alert('WebGL context lost. You will need to reload the page.');
+        e.preventDefault();
+      }, false);
+
+      var expectedMs = 10000;
+      loadingBar.style.transition = 'transform ' + expectedMs + 'ms linear';
+      requestAnimationFrame(() => { loadingBar.style.transform = 'scaleX(1)'; });
+
+      var hideOverlay = () => {
+        loadingOverlay.style.opacity = '0';
+        setTimeout(() => { loadingOverlay.style.display = 'none'; }, 400);
+      };
+
+      setTimeout(hideOverlay, expectedMs);
+
+      var setStatus = () => {};
+
+      var Module = {
+        print(...args) { console.log(...args); },
+        canvas: canvasElement,
+        setStatus: setStatus,
+        totalDependencies: 0,
+        monitorRunDependencies(left) {
+          this.totalDependencies = Math.max(this.totalDependencies, left);
+          setStatus(left ? 'Preparing...' : '');
+        }
+      };
+
+      window.onerror = window.onunhandledrejection = () => {
+        console.error('Exception thrown, see JavaScript console');
+      };
+    </script>
+    <script async type="text/javascript" src="index.js"></script>
+  </body>
+</html>
