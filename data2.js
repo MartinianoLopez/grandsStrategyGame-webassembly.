@@ -18,7 +18,7 @@
         // web worker
         PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf('/')) + '/');
       }
-      var PACKAGE_NAME = 'data2.data';
+      var PACKAGE_NAME = 'webAssembly/data2.data';
       var REMOTE_PACKAGE_BASE = 'data2.data';
       var REMOTE_PACKAGE_NAME = Module['locateFile'] ? Module['locateFile'](REMOTE_PACKAGE_BASE, '') : REMOTE_PACKAGE_BASE;
       var REMOTE_PACKAGE_SIZE = metadata['remote_package_size'];
@@ -102,9 +102,9 @@ Module['FS_createPath']("/assets", "terrainCustom", true, true);
             // canOwn this data in the filesystem, it is a slice into the heap that will never change
         Module['FS_createDataFile'](name, null, data, true, true, true);
           }
-          Module['removeRunDependency']('datafile_data2.data');
+          Module['removeRunDependency']('datafile_webAssembly/data2.data');
       }
-      Module['addRunDependency']('datafile_data2.data');
+      Module['addRunDependency']('datafile_webAssembly/data2.data');
 
       if (!Module['preloadResults']) Module['preloadResults'] = {};
 
